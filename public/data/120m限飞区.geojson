@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "120m限飞区",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::4549" } },
+"features": [
+{ "type": "Feature", "properties": { "id": 2 }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 538672.7, 3510381.0 ], [ 557526.8, 3503528.3 ], [ 542354.1, 3462708.9 ], [ 523563.2, 3469643.4 ], [ 538672.7, 3510381.0 ] ] ] ] } }
+]
+}

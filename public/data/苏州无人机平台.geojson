@@ -1,0 +1,516 @@
+{
+    "type": "FeatureCollection",
+    "name": "苏州无人机平台（虚拟）",
+    "crs": {
+        "type": "name",
+        "properties": {
+            "name": "urn:ogc:def:crs:EPSG::4549"
+        }
+    },
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "爱笛无人机技术(苏州)有限责任公司",
+                "address": "金鸡湖大道88号人工智能产业园G2-2301"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    573365.1,
+                    3463890.3
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "昆山鲲鹏无人机科技有限公司",
+                "address": "大桥路与崇远路交叉口南260米"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    581569.2,
+                    3447305.6
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆(苏州久光百货授权体验店)",
+                "address": "苏州工业园区旺墩路268号"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    567540.7,
+                    3466850.7
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "苏州大疆无人机维修(迎春乐家店)",
+                "address": "迎春乐家"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    561845.3,
+                    3454608.9
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆(昆山万象汇授权体验店)",
+                "address": "前进西路1226号L140A(江浦地铁站出入口旁)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    587975.2,
+                    3473831.1
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆(苏州东吴龙湖天街授权体验店)",
+                "address": "东吴南路179号龙湖天街1F-09(近3门)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    559548.8,
+                    3459552.7
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "达芬奇数码相机行大疆无人机全品类(赛格文化广场店)",
+                "address": "竹辉路688号赛格文化广场2A36"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    559233.0,
+                    3463849.7
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "昆奥数码昆山总店",
+                "address": "玉山镇"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    591447.3,
+                    3473148.0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆(苏州中心授权体验店)",
+                "address": "工业园区苏州中心商场南区二期C-1-20"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    564269.2,
+                    3466321.4
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆(诚品书店授权体验专区)",
+                "address": "苏州工业园区-诚品书店二楼L252C铺"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    567164.8,
+                    3467021.9
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "大疆机甲大师体验中心(星悦汇店)",
+                "address": "苏州工业园区苏州中心星悦汇三楼316"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    564107.9,
+                    3466819.9
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆(苏州奥体中心店)",
+                "address": "工业园区中新大道999号奥体商业广场1楼L1-21"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    570657.3,
+                    3465528.7
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆(苏州互泽竹辉路授权体验店)",
+                "address": "竹辉路688号赛格文化广场1D03-2(直升电梯旁)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    559202.0,
+                    3463834.4
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "苏州市大疆文化传媒有限公司",
+                "address": "宝带西路111号城龙大厦F11层"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    558850.9,
+                    3460877.5
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆(苏州龙湖相城天街授权体验店)",
+                "address": "相城大道1399号苏州龙湖相城天街1F-32"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    560203.7,
+                    3472519.4
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆(苏州大悦城授权体验店)",
+                "address": "御窑路苏州大悦城L1-61号"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    557397.9,
+                    3475918.9
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆(苏州狮山龙湖天街授权体验店)",
+                "address": "塔园路181号龙湖狮山天街1楼44号"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    552458.3,
+                    3463973.4
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆(苏州吴江万象汇授权体验店)",
+                "address": "开平路2299号万象汇L1层L133号"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    558623.4,
+                    3446438.4
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆苏州游鹰大渔湾授权销售网点(大渔湾商业广场店)",
+                "address": "大渔湾商业广场D10A"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    584885.1,
+                    3477142.7
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "DJI大疆锁澜南路授权销售网点",
+                "address": "虞山镇锁澜南路53号"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    571305.0,
+                    3503472.5
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "大疆创新授权经销商(吾悦广场店)",
+                "address": "张家港经济技术开发区金港大道吾悦广场C座"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    551122.9,
+                    3524274.7
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "地理测绘中心",
+                "address": "苏州工业园区苏虹中路101号"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    569334.4,
+                    3468790.5
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "苏州工业园区测绘中心",
+                "address": "苏州工业园区园区苏州工业园区苏虹中路101号"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    569391.8,
+                    3468851.4
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "苏州测绘地理信息有限公司",
+                "address": "苏虹中路101号测绘地理信息大楼F1层"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    569369.6,
+                    3468878.4
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "苏州博雅达勘测规划设计集团有限公司",
+                "address": "八达街111号中衡设计大厦19层"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    568790.3,
+                    3460556.1
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "启航勘测",
+                "address": "吴东路1198号华星大楼F2层"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    561927.2,
+                    3460947.5
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "苏州市测绘院有限责任公司(十全街分公司)",
+                "address": "十全街747号"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    559460.0,
+                    3464475.3
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "永诚光学测绘仪器",
+                "address": "文曲路103号103室"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    561234.7,
+                    3460823.0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "苏州伦杰测绘仪器有限公司",
+                "address": "齐门路与星桥巷交叉口东南40米"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    559210.5,
+                    3467532.8
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "苏州一光创芯测绘",
+                "address": "太湖东路260号"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    560077.1,
+                    3460493.1
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "苏州市测绘院有限责任公司",
+                "address": "金阆街道新元路8号"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    554587.3,
+                    3465694.1
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "苏州科技大学石湖校区地理科学与测绘工程学院",
+                "address": "苏州科技大学石湖校区C1栋"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    554288.2,
+                    3459137.4
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "江苏省建苑岩土工程勘测有限公司苏州分公司",
+                "address": "泰山路2号"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    551205.9,
+                    3468443.2
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "苏州蓝豚测绘科技有限公司",
+                "address": "苏州高新区鹿山路25号创立方智造工坊5楼"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    550928.1,
+                    3467345.3
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "苏州高新区测绘事务所有限公司",
+                "address": "鹿山路369号28幢2楼"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    547846.1,
+                    3467130.6
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "三维测绘(渭塘商城店)",
+                "address": "渭中路2号渭塘商城F1层"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    561131.8,
+                    3482940.3
+                ]
+            }
+        }
+    ]
+}

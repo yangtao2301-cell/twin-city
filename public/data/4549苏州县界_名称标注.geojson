@@ -1,0 +1,18 @@
+{
+"type": "FeatureCollection",
+"name": "4549苏州县界_名称标注",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::4549" } },
+"xy_coordinate_resolution": 1,
+"features": [
+{ "type": "Feature", "properties": { "gml_id": "layer_county_boundary_pg.1304", "Name": "虎丘区", "layer": "区县", "code": "320505000000", "grade": 3 }, "geometry": { "type": "Point", "coordinates": [ 539127, 3469217 ] } },
+{ "type": "Feature", "properties": { "gml_id": "layer_county_boundary_pg.1305", "Name": "吴中区", "layer": "区县", "code": "320506000000", "grade": 3 }, "geometry": { "type": "Point", "coordinates": [ 530101, 3447105 ] } },
+{ "type": "Feature", "properties": { "gml_id": "layer_county_boundary_pg.1306", "Name": "相城区", "layer": "区县", "code": "320507000000", "grade": 3 }, "geometry": { "type": "Point", "coordinates": [ 559567, 3480687 ] } },
+{ "type": "Feature", "properties": { "gml_id": "layer_county_boundary_pg.1307", "Name": "姑苏区", "layer": "区县", "code": "320508000000", "grade": 3 }, "geometry": { "type": "Point", "coordinates": [ 556517, 3466730 ] } },
+{ "type": "Feature", "properties": { "gml_id": "layer_county_boundary_pg.1308", "Name": "吴江区", "layer": "区县", "code": "320509000000", "grade": 3 }, "geometry": { "type": "Point", "coordinates": [ 559911, 3432295 ] } },
+{ "type": "Feature", "properties": { "gml_id": "layer_county_boundary_pg.1309", "Name": "苏州工业园区", "layer": "区县", "code": "320571000000", "grade": 3 }, "geometry": { "type": "Point", "coordinates": [ 571492, 3468359 ] } },
+{ "type": "Feature", "properties": { "gml_id": "layer_county_boundary_pg.1310", "Name": "常熟市", "layer": "区县", "code": "320581000000", "grade": 3 }, "geometry": { "type": "Point", "coordinates": [ 577632, 3504524 ] } },
+{ "type": "Feature", "properties": { "gml_id": "layer_county_boundary_pg.1311", "Name": "张家港市", "layer": "区县", "code": "320582000000", "grade": 3 }, "geometry": { "type": "Point", "coordinates": [ 558999, 3531527 ] } },
+{ "type": "Feature", "properties": { "gml_id": "layer_county_boundary_pg.1312", "Name": "昆山市", "layer": "区县", "code": "320583000000", "grade": 3 }, "geometry": { "type": "Point", "coordinates": [ 590901, 3467318 ] } },
+{ "type": "Feature", "properties": { "gml_id": "layer_county_boundary_pg.1313", "Name": "太仓市", "layer": "区县", "code": "320585000000", "grade": 3 }, "geometry": { "type": "Point", "coordinates": [ 608893, 3494856 ] } }
+]
+}
