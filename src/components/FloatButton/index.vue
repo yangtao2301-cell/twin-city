@@ -25,7 +25,7 @@ interface btn {
   name: string
   id: number
   init?(): void | Promise<boolean | void>
-  exit?(): void | Promise<boolean | void>
+  exit?(nextId?: number): void | Promise<boolean | void>
 }
 
 const props = defineProps({
@@ -41,25 +41,32 @@ const emit = defineEmits(['change'])
 const lastClick = ref(-1)
 
 let busy = false
+let queued: btn | undefined
 let disposed = false
 onBeforeUnmount(() => { disposed = true })
 
 const click = async (item: btn) => {
-  if (busy) return
+  if (busy) {
+    // 异步进入期间保留最后一次切换操作。
+    queued = item
+    return
+  }
   busy = true
   try {
     const previous = props.btn_data.find(entry => entry.id === lastClick.value)
-    if (previous?.exit && (await previous.exit()) === false) return
+    if (previous?.exit && (await previous.exit(item.id)) === false) return
     if (disposed) return
     activeIndex.value = item.id
     isClick.value = previous?.id !== item.id
     if (isClick.value && item.init && (await item.init()) === false) isClick.value = false
     lastClick.value = isClick.value ? item.id : -1
+    if (!disposed) emit('change', { id: activeIndex.value, name: item.name, active: isClick.value, lastClick: lastClick.value })
   } finally {
     busy = false
+    const next = queued
+    queued = undefined
+    if (next && !disposed) await click(next)
   }
-
-  emit('change', { id: activeIndex.value, name: item.name, active: isClick.value, lastClick: lastClick.value })
 }
 </script>
 
