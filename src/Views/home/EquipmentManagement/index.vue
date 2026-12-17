@@ -30,7 +30,7 @@ const gridId = 3
 
 async function exitPanorama(nextId?: number) {
   try {
-    await cityPanorama.exit(nextId === divisionId)
+    await cityPanorama.exit(nextId === divisionId || nextId === gridId)
   } catch (error) {
     console.error(error)
     ElMessage.error({ message: '退出全景失败，请重试', grouping: true })
@@ -77,7 +77,7 @@ const btn_data = reactive([
     id: gridId,
     name: '经济态势',
     init: economicsGrid.enter,
-    exit: economicsGrid.exit
+    exit: (nextId?: number) => economicsGrid.exit(nextId === divisionId)
   }
 ])
 
