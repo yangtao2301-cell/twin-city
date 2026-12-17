@@ -11,6 +11,7 @@
 import { onBeforeUnmount, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useCityPanorama } from '@/Layout/Player/panorama'
+import { useDivision } from '@/Layout/Player/division'
 
 import FloatButton from '@/components/FloatButton/index.vue'
 
@@ -20,12 +21,16 @@ import Animation from './children/Animation.vue'
 
 const animationShow = ref(false)
 const cityPanorama = useCityPanorama()
+const division = useDivision()
 
-async function exitPanorama() {
+const divisionId = 2
+
+async function exitPanorama(nextId?: number) {
   try {
-    await cityPanorama.exit()
-  } catch {
-    ElMessage.error('退出全景失败，请检查飞渡连接')
+    await cityPanorama.exit(nextId === divisionId)
+  } catch (error) {
+    console.error(error)
+    ElMessage.error({ message: '退出全景失败，请重试', grouping: true })
     return false
   }
 }
@@ -47,7 +52,8 @@ const btn_data = reactive([
     async init() {
       try {
         await cityPanorama.enter()
-      } catch {
+      } catch (error) {
+        console.error(error)
         await exitPanorama()
         ElMessage.error('进入全景失败，请检查飞渡连接及渲染端图片路径')
         return false
@@ -55,7 +61,15 @@ const btn_data = reactive([
     },
     exit: exitPanorama
   },
-  { id: 2, name: '行政区划', init: () => {}, exit: () => {} },
+  {
+    id: divisionId,
+    name: '行政区划',
+    async init() {
+      if (await exitPanorama(divisionId) === false) return false
+      return division.enter()
+    },
+    exit: division.exit
+  },
   { id: 3, name: '经济态势', init: () => {}, exit: () => {} }
 ])
 
