@@ -6,12 +6,13 @@
 
 <script lang="ts" setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { mainUISettings, MainUISettings } from './mainUI'
 import { camera, tourFinished, Camera } from './camera'
 import { panorama, Panorama } from './panorama'
 import { divisionApi, DivisionApi } from './division'
 
 const error = ref('')
-let player: { destroy(): void; getAPI(): DivisionApi & { camera: Camera; panorama: Panorama } } | undefined
+let player: { destroy(): void; getAPI(): DivisionApi & { camera: Camera; panorama: Panorama; settings: MainUISettings } } | undefined
 
 onMounted(() => {
   if (typeof DigitalTwinPlayer !== 'function' || typeof HostConfig === 'undefined' || !HostConfig?.Player) {
@@ -29,6 +30,7 @@ onMounted(() => {
         onReady: () => {
           error.value = ''
           const api = player?.getAPI()
+          mainUISettings.value = api?.settings
           divisionApi.value = api
           panorama.value = api?.panorama
           camera.value = api?.camera
@@ -39,6 +41,7 @@ onMounted(() => {
       },
       events: {
         onConnClose: () => {
+          mainUISettings.value = undefined
           divisionApi.value = undefined
           panorama.value = undefined
           camera.value = undefined
@@ -52,6 +55,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  mainUISettings.value = undefined
   divisionApi.value = undefined
   panorama.value = undefined
   camera.value = undefined

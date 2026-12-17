@@ -1,15 +1,15 @@
 <!-- header -->
 <template>
   <div>
-    <div class="header" v-show="!UIShow">
+    <div class="header" v-show="!dtsVisible">
       <div class="logo">
         <div class="title">孪创启航营【孪创城市】</div>
       </div>
 
       <div class="tool">
         <div @click="UIClick">
-          <el-tooltip class="box-item" effect="dark" content="UI显隐" placement="bottom">
-            <Icon :color="UIShow ? '#7afafe' : '#fff'" :font-size="26" icon="mianban" />
+          <el-tooltip class="box-item" effect="dark" content="切换到 DTS 主界面" placement="bottom">
+            <Icon :color="dtsVisible ? '#7afafe' : '#fff'" :font-size="26" icon="mianban" />
           </el-tooltip>
         </div>
         <div @click="vtpkClick">
@@ -31,14 +31,14 @@
     </div>
 
     <transition appear name="custom-classes-transition" enter-active-class="animate__animated  animate__fadeInDown" leave-active-class="animate__animated  animate__fadeOutUp">
-      <div class="back" @click="UIClick" v-if="UIShow">
-        <el-tooltip class="box-item" effect="dark" content="返回" placement="bottom">
-          <Icon :color="UIShow ? '#7afafe' : '#fff'" :font-size="40" icon="back" />
+      <div class="back" @click="UIClick" v-if="dtsVisible">
+        <el-tooltip class="box-item" effect="dark" content="返回业务界面" placement="bottom">
+          <Icon :color="dtsVisible ? '#7afafe' : '#fff'" :font-size="40" icon="back" />
         </el-tooltip>
       </div>
     </transition>
 
-    <Weather v-if="WeatherShow" />
+    <Weather v-if="WeatherShow" v-show="!dtsVisible" />
   </div>
 </template>
 
@@ -49,13 +49,14 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import Icon from '@/components/Icon/index.vue'
 import Weather from './Weather/Weather.vue'
 
-const UIShow = ref(false)
+defineProps<{ dtsVisible: boolean }>()
+const emit = defineEmits<{ (event: 'toggle-ui'): void }>()
 const vtpkShow = ref(false)
 const WeatherShow = ref(false)
 
 // UI显示-点击事件
 const UIClick = () => {
-  UIShow.value = !UIShow.value
+  emit('toggle-ui')
 }
 // vtpk显示-点击事件
 const vtpkClick = async () => {
@@ -187,6 +188,7 @@ onUnmounted(() => {
 }
 
 .back {
+  cursor: pointer;
   position: fixed;
   @include Top(40);
   @include Right(60);
