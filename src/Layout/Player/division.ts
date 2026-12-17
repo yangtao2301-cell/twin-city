@@ -27,6 +27,7 @@ export interface DivisionApi {
   polygon: Layer & {
     update(items: Item[]): Promise<unknown>
     hide(ids: string[]): Promise<unknown>
+    show(ids: string[]): Promise<unknown>
   }
   polygon3d: Layer
   polyline: Layer

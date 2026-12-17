@@ -26,6 +26,7 @@ const division = useDivision()
 const economicsGrid = useEconomicsGrid()
 
 const divisionId = 2
+const gridId = 3
 
 async function exitPanorama(nextId?: number) {
   try {
@@ -72,12 +73,20 @@ const btn_data = reactive([
     },
     exit: division.exit
   },
-  { id: 3, name: '经济态势', init: economicsGrid.enter, exit: economicsGrid.exit }
+  {
+    id: gridId,
+    name: '经济态势',
+    init: economicsGrid.enter,
+    exit: economicsGrid.exit
+  }
 ])
 
 onBeforeUnmount(() => {
   // 离开页面时，清除所有的分析内容
-  btn_data.forEach(item => item.exit())
+  btn_data.forEach(item => {
+    if (item.id === gridId) economicsGrid.dispose()
+    else item.exit()
+  })
 })
 </script>
 <style lang="scss" scoped>
