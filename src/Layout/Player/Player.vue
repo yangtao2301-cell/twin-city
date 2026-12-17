@@ -6,9 +6,11 @@
 
 <script lang="ts" setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { camera, tourFinished, Camera } from './camera'
+import { panorama, Panorama } from './panorama'
 
 const error = ref('')
-let player: { destroy(): void } | undefined
+let player: { destroy(): void; getAPI(): { camera: Camera; panorama: Panorama } } | undefined
 
 onMounted(() => {
   if (typeof DigitalTwinPlayer !== 'function' || typeof HostConfig === 'undefined' || !HostConfig?.Player) {
@@ -19,12 +21,26 @@ onMounted(() => {
   try {
     player = new DigitalTwinPlayer(HostConfig.Player, {
       domId: 'player',
+      pid: 3,
+      iid: '1794638192577',
       useHttps: HostConfig.UseHttps,
       apiOptions: {
-        onReady: () => { error.value = '' }
+        onReady: () => {
+          error.value = ''
+          const api = player?.getAPI()
+          panorama.value = api?.panorama
+          camera.value = api?.camera
+        },
+        onEvent: (event: { eventtype: string }) => {
+          if (event.eventtype === 'CameraTourFinished') tourFinished.value++
+        }
       },
       events: {
-        onConnClose: () => { error.value = '飞渡连接已断开，请检查云渲染服务' }
+        onConnClose: () => {
+          panorama.value = undefined
+          camera.value = undefined
+          error.value = '飞渡连接已断开，请检查云渲染服务'
+        }
       }
     })
   } catch {
@@ -33,7 +49,10 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  panorama.value = undefined
+  camera.value = undefined
   player?.destroy()
+  player = undefined
 })
 </script>
 
