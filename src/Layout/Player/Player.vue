@@ -8,9 +8,10 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { camera, tourFinished, Camera } from './camera'
 import { panorama, Panorama } from './panorama'
+import { divisionApi, DivisionApi } from './division'
 
 const error = ref('')
-let player: { destroy(): void; getAPI(): { camera: Camera; panorama: Panorama } } | undefined
+let player: { destroy(): void; getAPI(): DivisionApi & { camera: Camera; panorama: Panorama } } | undefined
 
 onMounted(() => {
   if (typeof DigitalTwinPlayer !== 'function' || typeof HostConfig === 'undefined' || !HostConfig?.Player) {
@@ -28,6 +29,7 @@ onMounted(() => {
         onReady: () => {
           error.value = ''
           const api = player?.getAPI()
+          divisionApi.value = api
           panorama.value = api?.panorama
           camera.value = api?.camera
         },
@@ -37,6 +39,7 @@ onMounted(() => {
       },
       events: {
         onConnClose: () => {
+          divisionApi.value = undefined
           panorama.value = undefined
           camera.value = undefined
           error.value = '飞渡连接已断开，请检查云渲染服务'
@@ -49,6 +52,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  divisionApi.value = undefined
   panorama.value = undefined
   camera.value = undefined
   player?.destroy()
