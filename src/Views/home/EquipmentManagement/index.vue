@@ -9,6 +9,8 @@
 
 <script lang="ts" setup>
 import { onBeforeUnmount, reactive, ref } from 'vue'
+import { ElMessage } from 'element-plus'
+import { useCityPanorama } from '@/Layout/Player/panorama'
 
 import FloatButton from '@/components/FloatButton/index.vue'
 
@@ -17,6 +19,16 @@ import Right from './Panel/right/index.vue'
 import Animation from './children/Animation.vue'
 
 const animationShow = ref(false)
+const cityPanorama = useCityPanorama()
+
+async function exitPanorama() {
+  try {
+    await cityPanorama.exit()
+  } catch {
+    ElMessage.error('退出全景失败，请检查飞渡连接')
+    return false
+  }
+}
 
 const btn_data = reactive([
   {
@@ -29,7 +41,20 @@ const btn_data = reactive([
       animationShow.value = false
     }
   },
-  { id: 1, name: '虚拟现实', init: () => {}, exit: () => {} },
+  {
+    id: 1,
+    name: '虚拟现实',
+    async init() {
+      try {
+        await cityPanorama.enter()
+      } catch {
+        await exitPanorama()
+        ElMessage.error('进入全景失败，请检查飞渡连接及渲染端图片路径')
+        return false
+      }
+    },
+    exit: exitPanorama
+  },
   { id: 2, name: '行政区划', init: () => {}, exit: () => {} },
   { id: 3, name: '经济态势', init: () => {}, exit: () => {} }
 ])
