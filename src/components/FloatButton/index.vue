@@ -17,15 +17,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, defineEmits, PropType } from 'vue'
+import { ref, defineEmits, PropType, onBeforeUnmount } from 'vue'
 
 const isClick = ref(false)
 
 interface btn {
   name: string
   id: number
-  init?(): void
-  exit?(): void
+  init?(): void | Promise<boolean | void>
+  exit?(): void | Promise<boolean | void>
 }
 
 const props = defineProps({
@@ -40,21 +40,23 @@ let activeIndex = ref(0)
 const emit = defineEmits(['change'])
 const lastClick = ref(-1)
 
-const click = async (item: any) => {
-  activeIndex.value = item.id
+let busy = false
+let disposed = false
+onBeforeUnmount(() => { disposed = true })
 
-  if (lastClick.value !== -1) {
-    const lastItem = props.btn_data.find(item => item.id === lastClick.value)
-    lastItem.exit && (await lastItem.exit())
-  }
-
-  if (lastClick.value !== item.id) {
-    lastClick.value = item.id
-    isClick.value = true
-    item.init && (await item.init())
-  } else {
-    isClick.value = false
-    lastClick.value = -1
+const click = async (item: btn) => {
+  if (busy) return
+  busy = true
+  try {
+    const previous = props.btn_data.find(entry => entry.id === lastClick.value)
+    if (previous?.exit && (await previous.exit()) === false) return
+    if (disposed) return
+    activeIndex.value = item.id
+    isClick.value = previous?.id !== item.id
+    if (isClick.value && item.init && (await item.init()) === false) isClick.value = false
+    lastClick.value = isClick.value ? item.id : -1
+  } finally {
+    busy = false
   }
 
   emit('change', { id: activeIndex.value, name: item.name, active: isClick.value, lastClick: lastClick.value })
