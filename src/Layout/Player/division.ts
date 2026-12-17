@@ -93,15 +93,40 @@ async function loadLayers() {
 export function useDivision() {
   let cancelled = false
   let session: DivisionApi | undefined
+  let restoreClouds: (() => Promise<void>) | undefined
   let pending: Promise<void> = Promise.resolve()
   const ids = new Map<Layer, string[]>()
 
+  async function hideClouds(api: DivisionApi) {
+    const weather = api.weather
+    const p = await request(weather.getParams())
+    const low = [p.lowCloudCoverage, p.lowCloudDensity, p.lowCloudHeight,
+      p.lowCloudWindSpeed, p.lowCloudWindDirection] as const
+    const high = [p.highCloudLayerCoverage, p.highCloudWindSpeed, p.highCloudWindDirection,
+      p.cirrusCloudDensity, p.cirrostratusCloudDensity, p.cirrocumulusCloudDensity] as const
+    if (![...low, ...high].every(Number.isFinite)) throw new Error('无法读取云层参数')
+    if (cancelled || api !== divisionApi.value) return
+    // 在修改前保存两层云的参数，部分设置失败时也能还原。
+    restoreClouds = async () => {
+      await Promise.all([request(weather.setLowCloud(...low)), request(weather.setHighCloud(...high))])
+    }
+    await request(weather.setLowCloud(0, 0, low[2], low[3], low[4]))
+    if (!cancelled && api === divisionApi.value) {
+      await request(weather.setHighCloud(0, high[1], high[2], 0, 0, 0))
+    }
+  }
+
   async function clear() {
-    if (session && session === divisionApi.value) {
-      await Promise.all(Array.from(ids, async ([layer, keys]) => {
-        await request(layer.delete(keys))
-        ids.delete(layer)
-      }))
+    try {
+      if (session && session === divisionApi.value) {
+        await Promise.all(Array.from(ids, async ([layer, keys]) => {
+          await request(layer.delete(keys))
+          ids.delete(layer)
+        }))
+      }
+    } finally {
+      if (session && session === divisionApi.value) await restoreClouds?.()
+      restoreClouds = undefined
     }
     ids.clear()
     session = undefined
@@ -127,6 +152,12 @@ export function useDivision() {
         if (!cancelled && api === divisionApi.value) await request(layer.add(items))
       }
     }
+    try {
+      await hideClouds(api)
+    } catch (error) {
+      console.warn('行政区划隐藏云层失败', error)
+    }
+    if (cancelled || api !== divisionApi.value) return
     // camera.set 的第六项是飞行秒数，采集视角的 Roll 约为 0。
     await request(api.camera.set(...cityOverviewView))
     for (const key of ['polygon3d', 'polygon', 'polyline', 'marker'] as const) {
