@@ -44,3 +44,9 @@
 
 **联系邮箱：**[zengyusen@freedotech.com](mailto:zengyusen@freedotech.com)
 
+### 飞渡全景资源
+
+将仓库中的 `public/panorama/gate-of-the-orient.jpg` 复制到飞渡渲染机的
+`<HostConfig.Path>/assets/image/city-gate-of-the-orient.jpg`。
+本机默认目录为 `D:/SDK/assets/image/`。更换图片时同步更新渲染机副本。
+进入城市总览后点击“虚拟现实”打开全景，再次点击退出。
