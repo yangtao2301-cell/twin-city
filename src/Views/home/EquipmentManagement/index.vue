@@ -12,6 +12,7 @@ import { onBeforeUnmount, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useCityPanorama } from '@/Layout/Player/panorama'
 import { useDivision } from '@/Layout/Player/division'
+import { useEconomicsGrid } from '@/Layout/Player/economicsGrid'
 
 import FloatButton from '@/components/FloatButton/index.vue'
 
@@ -22,6 +23,7 @@ import Animation from './children/Animation.vue'
 const animationShow = ref(false)
 const cityPanorama = useCityPanorama()
 const division = useDivision()
+const economicsGrid = useEconomicsGrid()
 
 const divisionId = 2
 
@@ -70,7 +72,7 @@ const btn_data = reactive([
     },
     exit: division.exit
   },
-  { id: 3, name: '经济态势', init: () => {}, exit: () => {} }
+  { id: 3, name: '经济态势', init: economicsGrid.enter, exit: economicsGrid.exit }
 ])
 
 onBeforeUnmount(() => {
