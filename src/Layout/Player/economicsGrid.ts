@@ -9,7 +9,7 @@ type Grid = {
 }
 
 const batchSize = 250
-const flyTime = 0
+const flyTime = 1.2
 const assetView = [623575.639473, 3386685.062344, 48790.72, -23.090252, -127.000175, flyTime] as const
 
 // 沿用数据的十档分级，夜景下低值用青绿，高值用黄、橙、红。
@@ -28,7 +28,7 @@ const palette: Record<string, string> = {
 
 function gridColor(source: string) {
   const hex = palette[source.toLowerCase()] ?? source
-  return [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).concat(0.5)
+  return [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).concat(0.8)
 }
 
 const baseZ = 500
@@ -62,7 +62,7 @@ function buildGridItems({ properties, geometry }: Grid) {
       coordinates,
       color,
       style: 0, // PolygonStyle.SingleColor
-      intensity: 1,
+      intensity: 0.5,
       depthTest: true,
       range: [0, 1000000],
       frameColor: color,
@@ -185,14 +185,13 @@ export function useEconomicsGrid() {
     }
 
     const startFlight = performance.now()
-    await Promise.all([reset, previousRelease])
-    const entry = cache ?? await prepareGrid(api)
-    if (!active()) return
-    await request(api.weather.setDarkMode(true))
-    await request(api.weather.setLowCloud(0, 0, low[2], low[3], low[4]))
-    await request(api.weather.setHighCloud(0, high[1], high[2], 0, 0, 0))
-    if (!active()) return
-    await request(api.camera.set(...assetView))
+    const [entry] = await Promise.all([
+      Promise.all([reset, previousRelease]).then(() => cache ?? prepareGrid(api)),
+      request(api.camera.set(...assetView)),
+      request(api.weather.setDarkMode(true)),
+      request(api.weather.setLowCloud(0, 0, low[2], low[3], low[4])),
+      request(api.weather.setHighCloud(0, high[1], high[2], 0, 0, 0))
+    ])
     if (!active()) return
     const { grids, items, ids } = entry
     const polygon = api.polygon
